@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+        html, body { height: 100%; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #c3cfe2;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 40px 24px;
+            color: #333;
+        }
+        form {
+            background: #fff;
+            padding: 28px 32px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(16,24,40,0.08);
+            width: 100%;
+            max-width: 480px;
+            box-sizing: border-box;
+        }
+        h1 { margin-top: 0; text-align: center; font-weight: 600; color: #1f2937; }
+        label { display: block; margin-top: 12px; font-size: 0.95rem; color: #374151; }
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 6px;
+            border: 1px solid #e6eef8;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            background: #fbfdff;
+        }
+        button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 11px 14px;
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover { background: #1e4fd1; }
+        @media (max-width: 420px) {
+            form { padding: 20px; }
+        }
+        .logo { text-align: center; margin-bottom: 28px; }
+        .logo img { height: 130px; max-width: 100%; width: auto; display: inline-block; }
+        </style>
+</head>
+<body>
+    <div class="logo">
+        <a href="/">
+            <img src="{% static 'img/Velonix.png' %}" alt="Velonix Logo">
+        </a>
+    </div>
+    <form method="POST" action="">
+        {% csrf_token %} 
+        <label for="first-name">First Name:</label>
+        <input type="text" id="first-name" name="first_name">
+        <br>
+        <label for="last-name">Last Name:</label>
+        <input type="text" id="last-name" name="last_name">
+        <br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email">
+        <br>
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        <br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <br>
+        <label for="confirm_password">Confirm Password:</label>
+        <input type="password" id="confirm_password" name="confirm_password" required>
+        <br>
+        <button type="submit">Register</button>
+        {% if error %}
+            <p style="color: red; margin-top: 12px;">{{ error }}</p>
+        {% endif %}
+    </form>
+    
+        {% if success %}
+            <p style="color: green; margin-top: 12px;">Registration successful,
+    you are now registered!</p>
+        {% endif %}
+    </form>
+</body>
+</html>
+ 

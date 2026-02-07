@@ -1,0 +1,20 @@
+#navbar{
+    padding: 40px;
+    background-color: #155BD5 !important;
+    display: space-around !important;
+}
+body{
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+   
+}
+#dev{
+    background-color: #155BD5;
+    display: space-around !important;
+    margin-left: 100px;
+}
+#devs{
+    background-color: #155BD5;
+    ;
+}

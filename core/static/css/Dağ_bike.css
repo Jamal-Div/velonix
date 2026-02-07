@@ -1,0 +1,21 @@
+ #Velonix {
+width: 90px;
+}
+.velosipedlər {
+width: 310px;
+border: 5px solid red;
+}   
+.Velonix_divs {
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+border-radius: 10px;
+}
+.Məhsullar {
+padding: 10px 20px;
+ transition: background 0.3s;
+}
+#səbət {
+margin-left: 838px;
+padding: 15px;
+width: 100px;
+} 
+ 

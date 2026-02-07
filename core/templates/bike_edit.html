@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+    <style>
+        .input-group{ display:flex; flex-direction:column; margin:12px 0; font-family:Segoe UI, Roboto, Arial, sans-serif; }
+        .input-group label{ font-weight:600; margin-bottom:6px; color:#222; }
+        .input-group input[type="text"],
+        .input-group input[type="number"],
+        .input-group input[type="file"]{
+            padding:10px 12px; border:1px solid #ddd; border-radius:8px; outline:none;
+            transition:box-shadow .12s, border-color .12s; background:#fafafa;
+        }
+        .input-group input:focus{ border-color:#4a90e2; box-shadow:0 4px 12px rgba(74,144,226,0.12); background:#fff; }
+        button[type="submit"]{
+            background:#2b7be4; color:#fff; border:none; padding:10px 16px; border-radius:8px; cursor:pointer;
+        }
+        button[type="submit"]:hover{ background:#2566c9; }
+    </style>
+
+    <div class="input-group">
+            <label for="name">Bike Name</label>
+            <input type="text" id="name" name="name" value="{{bike.name}}" required placeholder="Enter bike name">
+    </div>
+
+    <div class="input-group">
+        <label for="price">Bike Price</label>
+        <input type="number" id="price" name="price" value="{{bike.price}}" required>
+    </div>
+
+    <div class="input-group">
+        <label for="track">Bike Image</label>
+         <input type="file" name="track" id="track" value="bike.track" accept="image/*" required>
+    </div>
+
+    <div class="input-group">
+        <label for="name">Bike Brend</label>
+        <input type="text" id="name" name="brend" value="bike.brend" required>
+    </div>
+    <button type="submit">Submit</button>
+   </form>
+</body>
+</html>
